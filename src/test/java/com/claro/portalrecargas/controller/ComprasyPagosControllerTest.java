@@ -1,7 +1,8 @@
 package com.claro.portalrecargas.controller;
 
 import com.claro.portalrecargas.dto.request.ObtenerTipoClienteRequest;
-import com.claro.portalrecargas.dto.response.ObtenerTipoClienteResponse;
+import com.claro.portalrecargas.dto.response.ComunResponse;
+import com.claro.portalrecargas.dto.response.ObtenerTipoClienteBody;
 import com.claro.portalrecargas.service.ComprasyPagosService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -19,60 +20,61 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(ComprasyPagosController.class)
 class ComprasyPagosControllerTest {
 
-    @Autowired
-    private MockMvc mockMvc;
+        @Autowired
+        private MockMvc mockMvc;
 
-    @Autowired
-    private ObjectMapper objectMapper;
+        @Autowired
+        private ObjectMapper objectMapper;
 
-    @MockBean
-    private ComprasyPagosService comprasyPagosService;
+        @MockBean
+        private ComprasyPagosService comprasyPagosService;
 
-    @Test
-    void obtenerTipoCliente_ValidRequest_ReturnsOk() throws Exception {
-        // Given
-        ObtenerTipoClienteRequest request = ObtenerTipoClienteRequest.builder()
-                .numLinea("51987654321")
-                .canal("3")
-                .build();
+        @Test
+        void obtenerTipoCliente_ValidRequest_ReturnsOk() throws Exception {
+                // Given
+                ObtenerTipoClienteRequest request = ObtenerTipoClienteRequest.builder()
+                                .numLinea("51987654321")
+                                .canal("3")
+                                .build();
 
-        ObtenerTipoClienteResponse response = new ObtenerTipoClienteResponse();
-        when(comprasyPagosService.obtenerTipoCliente(any())).thenReturn(response);
+                ComunResponse<ObtenerTipoClienteBody> response = ComunResponse.<ObtenerTipoClienteBody>builder()
+                                .build();
+                when(comprasyPagosService.obtenerTipoCliente(any())).thenReturn(response);
 
-        // When & Then
-        mockMvc.perform(post("/v1/comprasy-pagos/obtener-tipo-cliente")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(request)))
-                .andExpect(status().isOk())
-                .andExpect(content().contentType(MediaType.APPLICATION_JSON));
-    }
+                // When & Then
+                mockMvc.perform(post("/api/v1/comprasy-pagos/obtener-tipo-cliente")
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(objectMapper.writeValueAsString(request)))
+                                .andExpect(status().isOk())
+                                .andExpect(content().contentType(MediaType.APPLICATION_JSON));
+        }
 
-    @Test
-    void obtenerTipoCliente_InvalidNumLinea_ReturnsBadRequest() throws Exception {
-        // Given - número de línea inválido
-        ObtenerTipoClienteRequest request = ObtenerTipoClienteRequest.builder()
-                .numLinea("123456") // Inválido
-                .canal("3")
-                .build();
+        @Test
+        void obtenerTipoCliente_InvalidNumLinea_ReturnsBadRequest() throws Exception {
+                // Given - número de línea inválido
+                ObtenerTipoClienteRequest request = ObtenerTipoClienteRequest.builder()
+                                .numLinea("123456") // Inválido
+                                .canal("3")
+                                .build();
 
-        // When & Then
-        mockMvc.perform(post("/v1/comprasy-pagos/obtener-tipo-cliente")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(request)))
-                .andExpect(status().isBadRequest());
-    }
+                // When & Then
+                mockMvc.perform(post("/api/v1/comprasy-pagos/obtener-tipo-cliente")
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(objectMapper.writeValueAsString(request)))
+                                .andExpect(status().isBadRequest());
+        }
 
-    @Test
-    void obtenerTipoCliente_MissingCanal_ReturnsBadRequest() throws Exception {
-        // Given - canal faltante
-        ObtenerTipoClienteRequest request = ObtenerTipoClienteRequest.builder()
-                .numLinea("51987654321")
-                .build();
+        @Test
+        void obtenerTipoCliente_MissingCanal_ReturnsBadRequest() throws Exception {
+                // Given - canal faltante
+                ObtenerTipoClienteRequest request = ObtenerTipoClienteRequest.builder()
+                                .numLinea("51987654321")
+                                .build();
 
-        // When & Then
-        mockMvc.perform(post("/v1/comprasy-pagos/obtener-tipo-cliente")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(request)))
-                .andExpect(status().isBadRequest());
-    }
+                // When & Then
+                mockMvc.perform(post("/api/v1/comprasy-pagos/obtener-tipo-cliente")
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(objectMapper.writeValueAsString(request)))
+                                .andExpect(status().isBadRequest());
+        }
 }

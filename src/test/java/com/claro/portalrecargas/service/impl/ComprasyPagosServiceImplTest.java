@@ -1,10 +1,12 @@
 package com.claro.portalrecargas.service.impl;
 
 import com.claro.portalrecargas.client.IdentificarUsuarioClient;
+import com.claro.portalrecargas.client.CategoriasClient;
 import com.claro.portalrecargas.dto.backend.IdentificarUsuarioBackendRequest;
 import com.claro.portalrecargas.dto.backend.IdentificarUsuarioBackendResponse;
 import com.claro.portalrecargas.dto.request.ObtenerTipoClienteRequest;
-import com.claro.portalrecargas.dto.response.ObtenerTipoClienteResponse;
+import com.claro.portalrecargas.dto.response.ComunResponse;
+import com.claro.portalrecargas.dto.response.ObtenerTipoClienteBody;
 import com.claro.portalrecargas.mapper.ComprasyPagosMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -24,6 +26,9 @@ class ComprasyPagosServiceImplTest {
     private IdentificarUsuarioClient identificarUsuarioClient;
 
     @Mock
+    private CategoriasClient categoriasClient;
+
+    @Mock
     private ComprasyPagosMapper mapper;
 
     @InjectMocks
@@ -32,34 +37,20 @@ class ComprasyPagosServiceImplTest {
     private ObtenerTipoClienteRequest frontendRequest;
     private IdentificarUsuarioBackendRequest backendRequest;
     private IdentificarUsuarioBackendResponse backendResponse;
-    private ObtenerTipoClienteResponse frontendResponse;
+    private ComunResponse<ObtenerTipoClienteBody> frontendResponse;
 
     @BeforeEach
+    @SuppressWarnings("unchecked")
     void setUp() {
-        // Setup request frontend
         frontendRequest = ObtenerTipoClienteRequest.builder()
                 .numLinea("51987654321")
                 .canal("3")
                 .build();
 
-        // Setup request backend (mock)
         backendRequest = new IdentificarUsuarioBackendRequest();
-
-        // Setup response backend
         backendResponse = new IdentificarUsuarioBackendResponse();
-        IdentificarUsuarioBackendResponse.MessageResponse messageResponse = new IdentificarUsuarioBackendResponse.MessageResponse();
-        IdentificarUsuarioBackendResponse.Body body = new IdentificarUsuarioBackendResponse.Body();
-        IdentificarUsuarioBackendResponse.ResponseIdentificarUsuario responseData = IdentificarUsuarioBackendResponse.ResponseIdentificarUsuario
-                .builder()
-                .tipoCliente("1")
-                .nombreTipoCliente("PREPAGO")
-                .build();
-        body.setResponseIdentificarUsuario(responseData);
-        messageResponse.setBody(body);
-        backendResponse.setMessageResponse(messageResponse);
 
-        // Setup response frontend
-        frontendResponse = new ObtenerTipoClienteResponse();
+        frontendResponse = ComunResponse.<ObtenerTipoClienteBody>builder().build();
     }
 
     @Test
@@ -70,7 +61,7 @@ class ComprasyPagosServiceImplTest {
         when(mapper.toFrontendResponse(backendResponse)).thenReturn(frontendResponse);
 
         // When
-        ObtenerTipoClienteResponse result = service.obtenerTipoCliente(frontendRequest);
+        ComunResponse<ObtenerTipoClienteBody> result = service.obtenerTipoCliente(frontendRequest);
 
         // Then
         assertThat(result).isNotNull();
@@ -82,9 +73,9 @@ class ComprasyPagosServiceImplTest {
     @Test
     void obtenerTipoCliente_LogsCorrectly() {
         // Given
-        when(mapper.toBackendRequest(any())).thenReturn(backendRequest);
+        when(mapper.toBackendRequest(any(ObtenerTipoClienteRequest.class))).thenReturn(backendRequest);
         when(identificarUsuarioClient.identificarUsuario(any())).thenReturn(backendResponse);
-        when(mapper.toFrontendResponse(any())).thenReturn(frontendResponse);
+        when(mapper.toFrontendResponse(any(IdentificarUsuarioBackendResponse.class))).thenReturn(frontendResponse);
 
         // When
         service.obtenerTipoCliente(frontendRequest);

@@ -2,37 +2,51 @@
 description: Retomar contexto completo del POC BFF Portal Recargas
 ---
 
-# Retomar POC Recargas
+// turbo-all
 
-Al recibir este comando, debes cargar todo el contexto del proyecto. Sigue estos pasos:
+## Pasos para retomar el proyecto
 
-1. Lee el documento de contexto completo:
-// turbo
-```
-Leer archivo: d:\MIO\Workspace\workspace_front_back_portalrecargas\bff-portal-recargas\docs\contexto_sesion.md
-```
-
-2. Lee el alcance del proyecto:
-// turbo
-```
-Leer archivo: d:\MIO\Workspace\workspace_front_back_portalrecargas\bff-portal-recargas\docs\alcance_proyecto.md
+1. Verificar Java 21 instalado:
+```bash
+java -version
 ```
 
-3. Lee la guía de pruebas:
-// turbo
-```
-Leer archivo: d:\MIO\Workspace\workspace_front_back_portalrecargas\bff-portal-recargas\docs\guia_pruebas.md
-```
-
-4. Lee el README principal:
-// turbo
-```
-Leer archivo: d:\MIO\Workspace\workspace_front_back_portalrecargas\bff-portal-recargas\README.md
+2. Compilar el proyecto:
+```bash
+cd d:\MIO\workpace_all\workspace_bff_portalcompras\bff_portalrecargas
+.\gradlew.bat build
 ```
 
-5. Presenta al usuario un resumen ejecutivo del estado y pregunta qué quiere hacer a continuación. Las opciones típicas son:
-   - Continuar con Ola 2 (6 operaciones críticas)
-   - Integrar con frontend Angular
-   - Conectar con backend real
-   - Ejecutar pruebas
-   - Deploy a ambientes
+3. Ejecutar tests:
+```bash
+cd d:\MIO\workpace_all\workspace_bff_portalcompras\bff_portalrecargas
+.\gradlew.bat test
+```
+
+4. Levantar con Docker Compose (requiere Docker Desktop):
+```bash
+cd d:\MIO\workpace_all\workspace_bff_portalcompras\bff_portalrecargas
+docker-compose up -d --build
+```
+
+5. Verificar health check:
+```bash
+curl http://localhost:8080/api/actuator/health
+```
+
+6. Probar endpoint principal:
+```bash
+curl -X POST http://localhost:8080/api/v1/comprasy-pagos/obtener-tipo-cliente -H "Content-Type: application/json" -d "{\"numLinea\":\"51987654321\",\"canal\":\"3\"}"
+```
+
+## Contexto del proyecto
+
+- **Repo**: https://github.com/Jaktsen/bff_portalrecargas.git
+- **Stack**: Spring Boot 3.2.2 + Java 21 + Gradle 8.5 + MapStruct + WireMock
+- **Estado**: POC completado (1/26 operaciones). Siguiente: Ola 2 (`obtenerCategoria`)
+- **Fuentes legacy**: `webapp-portalrecargas-portlet` en el workspace
+## Cómo revertir la autonomía
+Para desactivar la ejecución automática:
+1. Elimina la línea `// turbo-all` al principio de este archivo.
+2. Elimina el archivo `.agent/custom-rules.md`.
+

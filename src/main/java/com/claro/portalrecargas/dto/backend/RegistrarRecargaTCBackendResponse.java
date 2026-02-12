@@ -1,4 +1,4 @@
-package com.claro.portalrecargas.dto.response;
+package com.claro.portalrecargas.dto.backend;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -6,14 +6,14 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * Response DTO para la operación obtenerTipoCliente.
- * Sigue la estructura MessageResponse legacy del sistema WEF.
+ * Response DTO del servicio backend de Registro de Recarga TC
+ * (RegistrarRecargaTC/v1).
  */
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class ObtenerTipoClienteResponse {
+public class RegistrarRecargaTCBackendResponse {
 
     private MessageResponse messageResponse;
 
@@ -71,31 +71,26 @@ public class ObtenerTipoClienteResponse {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class Body {
-        private ResponseObtenerTipoCliente responseObtenerTipoCliente;
+        private String nombreComercio;
+        private String descripcionPago;
+        private String codigoMoneda;
+        private String montoFacturar;
+        private DefaultServiceResponse defaultServiceResponse;
+        private String guardarToken;
+        private String numeroOrden;
+        private String idComercio;
+        private String motorPagosToken;
     }
 
     @Data
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
-    public static class ResponseObtenerTipoCliente {
-        private String tipoCliente;
-        private String nombreTipoCliente;
-        private DatosLinea datosDeLinea;
-    }
-
-    @Data
-    @Builder
-    @NoArgsConstructor
-    @AllArgsConstructor
-    public static class DatosLinea {
-        private String numLinea;
-        private String tipoLinea;
-        private String plan;
-        private String codCliente;
-        private String origen;
-        private String contractNumber;
-        private String custCode;
-        private String idProductoServicio;
+    public static class DefaultServiceResponse {
+        private String idSesion;
+        private String mensaje;
+        private String idTransaccional;
+        private String idRespuesta;
+        private String categoria;
     }
 }

@@ -13,27 +13,28 @@ claro:
     base-url: ${BACKEND_BASE_URL:http://osb-gateway:8080}
     
     endpoints:
-      identificar-usuario: ${ENDPOINT_IDENTIFICAR_USUARIO:/services/IdentificarUsuario/v1}
-      obtener-datos-linea: ${ENDPOINT_OBTENER_DATOS_LINEA:/services/DatosLinea/v1}
-      obtener-categorias: ${ENDPOINT_OBTENER_CATEGORIAS:/services/Categorias/v1}
-      obtener-ofertas: ${ENDPOINT_OBTENER_OFERTAS:/services/Productos/v1}
-      obtener-metodos-pago: ${ENDPOINT_OBTENER_METODOS_PAGO:/services/MetodosPago/v1}
-      pagar-producto-compra: ${ENDPOINT_PAGAR_PRODUCTO_COMPRA:/services/PagarCompra/v1}
-      validar-producto-compra: ${ENDPOINT_VALIDAR_PRODUCTO_COMPRA:/services/ValidarCompra/v1}
-      enviar-token: ${ENDPOINT_ENVIAR_TOKEN:/services/EnviarToken/v1}
-      validar-token: ${ENDPOINT_VALIDAR_TOKEN:/services/ValidarToken/v1}
-      validar-ldap: ${ENDPOINT_VALIDAR_LDAP:/services/ValidarLDAP/v1}
-      enviar-notificaciones: ${ENDPOINT_ENVIAR_NOTIFICACIONES:/services/Notificaciones/v1}
-      obtener-ultima-recarga: ${ENDPOINT_OBTENER_ULTIMA_RECARGA:/services/UltimaRecarga/v1}
+      identificarUsuario: "/services/IdentificarUsuario/v1"
+      obtenerCategorias: "/services/Categorias/v1"
+      obtenerOfertas: "/services/Productos/v1"
+      obtenerMetodosPago: "/services/MetodosPago/v1"
+      pagarProductoCompra: "/services/PagarCompra/v1"
+      registrarRecargaTc: "/services/RegistrarRecargaTC/v1"
+      finalizarRecargaTc: "/services/FinalizarRecargaTC/v1"
+      # Otros endpoints legacy/configurables
+      obtenerDatosLinea: ${ENDPOINT_OBTENER_DATOS_LINEA:/services/DatosLinea/v1}
+      validarProductoCompra: ${ENDPOINT_VALIDAR_PRODUCTO_COMPRA:/services/ValidarCompra/v1}
+      enviarToken: ${ENDPOINT_ENVIAR_TOKEN:/services/EnviarToken/v1}
+      validarToken: ${ENDPOINT_VALIDAR_TOKEN:/services/ValidarToken/v1}
+      validarLdap: ${ENDPOINT_VALIDAR_LDAP:/services/ValidarLDAP/v1}
+      enviarNotificaciones: ${ENDPOINT_ENVIAR_NOTIFICACIONES:/services/Notificaciones/v1}
+      obtenerUltimaRecarga: ${ENDPOINT_OBTENER_ULTIMA_RECARGA:/services/UltimaRecarga/v1}
       roaming: ${ENDPOINT_ROAMING:/services/Roaming/v1}
-      obtener-credito-saldo: ${ENDPOINT_OBTENER_CREDITO_SALDO:/services/CreditoSaldo/v1}
-      confirmar-adelanto: ${ENDPOINT_CONFIRMAR_ADELANTO:/services/ConfirmarAdelanto/v1}
+      obtenerCreditoSaldo: ${ENDPOINT_OBTENER_CREDITO_SALDO:/services/CreditoSaldo/v1}
+      confirmarAdelanto: ${ENDPOINT_CONFIRMAR_ADELANTO:/services/ConfirmarAdelanto/v1}
       favoritos: ${ENDPOINT_FAVORITOS:/services/Favoritos/v1}
-      registrar-recarga-tc: ${ENDPOINT_REGISTRAR_RECARGA_TC:/services/RegistrarRecargaTC/v1}
-      finalizar-recarga-tc: ${ENDPOINT_FINALIZAR_RECARGA_TC:/services/FinalizarRecargaTC/v1}
-      obtener-categorias-x-producto: ${ENDPOINT_OBTENER_CATEGORIAS_X_PRODUCTO:/services/CategoriasXProducto/v1}
-      validar-degradacion: ${ENDPOINT_VALIDAR_DEGRADACION:/services/ValidarDegradacion/v1}
-      obtener-saldo: ${ENDPOINT_OBTENER_SALDO:/services/ObtenerSaldo/v1}
+      obtenerCategoriasXProducto: ${ENDPOINT_OBTENER_CATEGORIAS_X_PRODUCTO:/services/CategoriasXProducto/v1}
+      validarDegradacion: ${ENDPOINT_VALIDAR_DEGRADACION:/services/ValidarDegradacion/v1}
+      obtenerSaldo: ${ENDPOINT_OBTENER_SALDO:/services/ObtenerSaldo/v1}
     
     credentials:
       # NUNCA commitear credenciales reales, usar placeholders que se sobrescriban con env vars
@@ -64,8 +65,10 @@ management:
 logging:
   level:
     root: INFO
-    com.claro.portalrecargas: INFO
-    org.springframework.web: WARN
+    com.claro.portalrecargas: DEBUG
+    org.springframework.web: INFO
+  file:
+    name: logs/bff.log
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
 
