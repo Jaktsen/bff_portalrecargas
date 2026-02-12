@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: bff-portal-recargas-test
+
+claro:
+  backend:
+    base-url: http://localhost:8081
+    endpoints:
+      identificar-usuario: /services/IdentificarUsuario/v1
+    credentials:
+      authorization: "Basic dGVzdDp0ZXN0"
+    timeout:
+      connect: 2s
+      read: 5s
+
+logging:
+  level:
+    com.claro.portalrecargas: DEBUG

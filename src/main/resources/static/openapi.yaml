@@ -1,0 +1,342 @@
+openapi: 3.0.3
+info:
+  title: BFF Portal Recargas API
+  description: |
+    Backend for Frontend (BFF) para el Portal de Recargas Claro Perú.
+    
+    Este BFF moderniza los servicios legacy del WebSphere Portal/WEF, ofreciendo:
+    - APIs RESTful modernas siguiendo estándares OpenAPI
+    - Manejo estandarizado de errores
+    - Logging estructurado con trazabilidad de transacciones
+    - Abstracción de backends legacy
+    
+    **Versión**: POC - Operación `obtenerTipoCliente` implementada
+  version: 1.0.0
+  contact:
+    name: Equipo de Desarrollo BFF
+    email: equipo-bff@claro.com.pe
+
+servers:
+  - url: http://localhost:8080/api
+    description: Servidor Local (Docker)
+  - url: https://dev-bffportalrecargas.claro.com.pe/api
+    description: Servidor de Desarrollo
+  - url: https://qa-bffportalrecargas.claro.com.pe/api
+    description: Servidor de QA
+  - url: https://bffportalrecargas.claro.com.pe/api
+    description: Servidor de Producción
+
+tags:
+  - name: comprasy-pagos
+    description: Operaciones relacionadas con compras y pagos
+  - name: health
+    description: Endpoints de health check y monitoreo
+
+paths:
+  /v1/comprasy-pagos/obtener-tipo-cliente:
+    post:
+      tags:
+        # Solicitar tipo de cliente
+      summary: Obtener tipo de cliente
+      description: |
+        Identifica el tipo de cliente (PREPAGO/POSTPAGO) basándose en el número de línea.
+        
+        Este endpoint consume el servicio backend legacy `IdentificarUsuario` y retorna
+        información del tipo de cliente y datos adicionales de la línea.
+        
+        **Flujo**:
+        1. BFF recibe request del frontend
+        2. BFF transforma al formato legacy backend
+        3. BFF llama al servicio `IdentificarUsuario`
+        4. BFF transforma response a formato moderno
+        5. BFF retorna al frontend
+      operationId: obtenerTipoCliente
+      parameters:
+        - in: header
+          name: X-Transaction-Id
+          description: ID único de la transacción para trazabilidad
+          required: false
+          schema:
+            type: string
+            format: uuid
+            example: "550e8400-e29b-41d4-a716-446655440000"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ObtenerTipoClienteRequest'
+            examples:
+              prepago:
+                summary: Consulta línea prepago
+                value:
+                  numLinea: "51987654321"
+                  canal: "3"
+              postpago:
+                summary: Consulta línea postpago
+                value:
+                  numLinea: "51912345678"
+                  canal: "3"
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ObtenerTipoClienteResponse'
+              examples:
+                prepago:
+                  summary: Cliente PREPAGO
+                  value:
+                    messageResponse:
+                      header:
+                        headerResponse:
+                          consumer:
+                            country: "PE"
+                            language: "EN"
+                            modulo: "identificausuario"
+                            msgid: "abc123-def456"
+                            operation: "obtenerTipoCliente"
+                            system: "APPMICLARO"
+                            timestamp: "2026-02-10T14:30:00-05:00"
+                          status:
+                            code: "0"
+                            message: "Operación exitosa"
+                      body:
+                        responseObtenerTipoCliente:
+                          tipoCliente: "1"
+                          nombreTipoCliente: "PREPAGO"
+                          datosDeLinea:
+                            numLinea: "51987654321"
+                            tipoLinea: "1"
+                            plan: "Claro Prepago 10"
+                            codCliente: "CLI123456"
+                            origen: "MICLARO"
+        '400':
+          description: Request inv\u00e1lido
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                timestamp: "2026-02-10T14:30:00-05:00"
+                status: 400
+                error: "Bad Request"
+                message: "El número de línea es requerido"
+                path: "/api/v1/comprasy-pagos/obtener-tipo-cliente"
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                timestamp: "2026-02-10T14:30:00-05:00"
+                status: 500
+                error: "Internal Server Error"
+                message: "Error al procesar la solicitud"
+                path: "/api/v1/comprasy-pagos/obtener-tipo-cliente"
+        '503':
+          description: Servicio backend no disponible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                timestamp: "2026-02-10T14:30:00-05:00"
+                status: 503
+                error: "Service Unavailable"
+                message: "El servicio backend no está disponible"
+                path: "/api/v1/comprasy-pagos/obtener-tipo-cliente"
+        '504':
+          description: Timeout en servicio backend
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                timestamp: "2026-02-10T14:30:00-05:00"
+                status: 504
+                error: "Gateway Timeout"
+                message: "Timeout esperando respuesta del backend"
+                path: "/api/v1/comprasy-pagos/obtener-tipo-cliente"
+
+  /actuator/health:
+    get:
+      tags:
+        - health
+      summary: Health check del BFF
+      description: Verifica el estado de salud del BFF y sus dependencias
+      operationId: health
+      responses:
+        '200':
+          description: Servicio saludable
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [UP, DOWN]
+              example:
+                status: "UP"
+
+components:
+  schemas:
+    ObtenerTipoClienteRequest:
+      type: object
+      required:
+        - numLinea
+        - canal
+      properties:
+        numLinea:
+          type: string
+          description: Número de línea móvil (10 dígitos con prefijo 51)
+          pattern: '^51[0-9]{9}$'
+          example: "51987654321"
+        canal:
+          type: string
+          description: Canal de origen de la petición (1=Web, 2=App, 3=USSD)
+          enum: ["1", "2", "3"]
+          example: "3"
+
+    ObtenerTipoClienteResponse:
+      type: object
+      properties:
+        messageResponse:
+          $ref: '#/components/schemas/MessageResponse'
+
+    MessageResponse:
+      type: object
+      properties:
+        header:
+          $ref: '#/components/schemas/ResponseHeader'
+        body:
+          $ref: '#/components/schemas/ResponseBody'
+
+    ResponseHeader:
+      type: object
+      properties:
+        headerResponse:
+          $ref: '#/components/schemas/HeaderResponse'
+
+    HeaderResponse:
+      type: object
+      properties:
+        consumer:
+          $ref: '#/components/schemas/Consumer'
+        status:
+          $ref: '#/components/schemas/Status'
+
+    Consumer:
+      type: object
+      properties:
+        country:
+          type: string
+          example: "PE"
+        language:
+          type: string
+          example: "EN"
+        modulo:
+          type: string
+          example: "identificausuario"
+        msgid:
+          type: string
+          format: uuid
+          example: "abc123-def456"
+        operation:
+          type: string
+          example: "obtenerTipoCliente"
+        system:
+          type: string
+          example: "APPMICLARO"
+        timestamp:
+          type: string
+          format: date-time
+          example: "2026-02-10T14:30:00-05:00"
+
+    Status:
+      type: object
+      properties:
+        code:
+          type: string
+          description: Código de estado ("0" = éxito)
+          example: "0"
+        message:
+          type: string
+          example: "Operación exitosa"
+
+    ResponseBody:
+      type: object
+      properties:
+        responseObtenerTipoCliente:
+          $ref: '#/components/schemas/TipoClienteData'
+
+    TipoClienteData:
+      type: object
+      properties:
+        tipoCliente:
+          type: string
+          description: Tipo de cliente (1=PREPAGO, 2=POSTPAGO)
+          enum: ["1", "2"]
+          example: "1"
+        nombreTipoCliente:
+          type: string
+          description: Nombre del tipo de cliente
+          enum: ["PREPAGO", "POSTPAGO"]
+          example: "PREPAGO"
+        datosDeLinea:
+          $ref: '#/components/schemas/DatosLinea'
+
+    DatosLinea:
+      type: object
+      properties:
+        numLinea:
+          type: string
+          example: "51987654321"
+        tipoLinea:
+          type: string
+          example: "1"
+        plan:
+          type: string
+          example: "Claro Prepago 10"
+        codCliente:
+          type: string
+          example: "CLI123456"
+        origen:
+          type: string
+          example: "MICLARO"
+        contractNumber:
+          type: string
+          example: "CON789012"
+        custCode:
+          type: string
+          example: "CUST345"
+        idProductoServicio:
+          type: string
+          example: "PROD678"
+
+    ErrorResponse:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+          example: "2026-02-10T14:30:00-05:00"
+        status:
+          type: integer
+          example: 400
+        error:
+          type: string
+          example: "Bad Request"
+        message:
+          type: string
+          example: "El número de línea es requerido"
+        path:
+          type: string
+          example: "/api/v1/comprasy-pagos/obtener-tipo-cliente"
+        transactionId:
+          type: string
+          format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"

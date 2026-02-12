@@ -1,0 +1,49 @@
+{
+    "request": {
+        "method": "POST",
+        "url": "/services/IdentificarUsuario/v1"
+    },
+    "response": {
+        "status": 200,
+        "headers": {
+            "Content-Type": "application/json;charset=UTF-8"
+        },
+        "jsonBody": {
+            "messageResponse": {
+                "header": {
+                    "headerResponse": {
+                        "consumer": {
+                            "country": "PE",
+                            "language": "EN",
+                            "modulo": "identificausuario",
+                            "msgid": "mock-123",
+                            "operation": "obtenerTipoCliente",
+                            "system": "APPMICLARO",
+                            "timestamp": "2026-02-10T10:30:00-05:00"
+                        },
+                        "status": {
+                            "code": "0",
+                            "message": "OK"
+                        }
+                    }
+                },
+                "body": {
+                    "responseIdentificarUsuario": {
+                        "tipoCliente": "1",
+                        "nombreTipoCliente": "PREPAGO",
+                        "datosDeLinea": {
+                            "numLinea": "51987654321",
+                            "tipoLinea": "1",
+                            "plan": "Claro Prepago 10",
+                            "codCliente": "CLI123456",
+                            "origen": "MICLARO",
+                            "contractNumber": "CON789012",
+                            "custCode": "CUST345",
+                            "idProductoServicio": "PROD678"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

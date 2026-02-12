@@ -1,0 +1,229 @@
+{
+    "info": {
+        "_postman_id": "bff-portal-recargas-collection",
+        "name": "BFF Portal Recargas - API Collection",
+        "description": "Colección Postman para pruebas del BFF Portal Recargas\\n\\n**Entornos disponibles:**\\n- Local (Docker): http://localhost:8080\\n- WireMock Backend: http://localhost:8081\\n\\n**Variables de entorno requeridas:**\\n- `bff_base_url`: URL base del BFF\\n- `wiremock_base_url`: URL base de WireMock",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "BFF - Compras y Pagos",
+            "item": [
+                {
+                    "name": "Obtener Tipo Cliente - Prepago",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "X-Transaction-Id",
+                                "value": "{{$guid}}",
+                                "description": "ID único para trazabilidad"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\\n  \\\"numLinea\\\": \\\"51987654321\\\",\\n  \\\"canal\\\": \\\"3\\\"\\n}"
+                        },
+                        "url": {
+                            "raw": "{{bff_base_url}}/api/v1/comprasy-pagos/obtener-tipo-cliente",
+                            "host": [
+                                "{{bff_base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "comprasy-pagos",
+                                "obtener-tipo-cliente"
+                            ]
+                        },
+                        "description": "Prueba de obtención de tipo de cliente para una línea PREPAGO"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Obtener Tipo Cliente - Postpago",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "X-Transaction-Id",
+                                "value": "{{$guid}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\\n  \\\"numLinea\\\": \\\"51912345678\\\",\\n  \\\"canal\\\": \\\"1\\\"\\n}"
+                        },
+                        "url": {
+                            "raw": "{{bff_base_url}}/api/v1/comprasy-pagos/obtener-tipo-cliente",
+                            "host": [
+                                "{{bff_base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "comprasy-pagos",
+                                "obtener-tipo-cliente"
+                            ]
+                        },
+                        "description": "Prueba de obtención de tipo de cliente para una línea POSTPAGO"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Obtener Tipo Cliente - Request Inválido",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "X-Transaction-Id",
+                                "value": "{{$guid}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\\n  \\\"canal\\\": \\\"3\\\"\\n}"
+                        },
+                        "url": {
+                            "raw": "{{bff_base_url}}/api/v1/comprasy-pagos/obtener-tipo-cliente",
+                            "host": [
+                                "{{bff_base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "comprasy-pagos",
+                                "obtener-tipo-cliente"
+                            ]
+                        },
+                        "description": "Prueba de validación - Request sin número de línea (debe retornar 400)"
+                    },
+                    "response": []
+                }
+            ],
+            "description": "Endpoints del BFF para operaciones de compras y pagos"
+        },
+        {
+            "name": "BFF - Health Check",
+            "item": [
+                {
+                    "name": "Health Check",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{bff_base_url}}/api/actuator/health",
+                            "host": [
+                                "{{bff_base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "actuator",
+                                "health"
+                            ]
+                        },
+                        "description": "Verificar estado de salud del BFF"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "WireMock - Backend Mock",
+            "item": [
+                {
+                    "name": "Identificar Usuario Success",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\\n  \\\"messageRequest\\\": {\\n    \\\"header\\\": {\\n      \\\"headerRequest\\\": {\\n        \\\"consumer\\\": {\\n          \\\"country\\\": \\\"PE\\\"\\n        }\\n      }\\n    },\\n    \\\"body\\\": {\\n      \\\"requestIdentificarUsuario\\\": {\\n        \\\"numLinea\\\": \\\"51987654321\\\",\\n        \\\"canal\\\": \\\"3\\\"\\n      }\\n    }\\n  }\\n}"
+                        },
+                        "url": {
+                            "raw": "{{wiremock_base_url}}/services/IdentificarUsuario/v1",
+                            "host": [
+                                "{{wiremock_base_url}}"
+                            ],
+                            "path": [
+                                "services",
+                                "IdentificarUsuario",
+                                "v1"
+                            ]
+                        },
+                        "description": "Llamada directa al mock de WireMock para el servicio IdentificarUsuario"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "WireMock - Admin - List Mappings",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{wiremock_base_url}}/__admin/mappings",
+                            "host": [
+                                "{{wiremock_base_url}}"
+                            ],
+                            "path": [
+                                "__admin",
+                                "mappings"
+                            ]
+                        },
+                        "description": "Listar todos los mappings configurados en WireMock"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "WireMock - Admin - Reset",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{wiremock_base_url}}/__admin/reset",
+                            "host": [
+                                "{{wiremock_base_url}}"
+                            ],
+                            "path": [
+                                "__admin",
+                                "reset"
+                            ]
+                        },
+                        "description": "Resetear WireMock (elimina requests logs)"
+                    },
+                    "response": []
+                }
+            ],
+            "description": "Endpoints para testing directo de WireMock"
+        }
+    ],
+    "variable": [
+        {
+            "key": "bff_base_url",
+            "value": "http://localhost:8080",
+            "type": "string"
+        },
+        {
+            "key": "wiremock_base_url",
+            "value": "http://localhost:8081",
+            "type": "string"
+        }
+    ]
+}

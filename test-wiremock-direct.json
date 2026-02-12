@@ -1,0 +1,23 @@
+{
+    "MessageRequest": {
+        "Header": {
+            "HeaderRequest": {
+                "consumer": {
+                    "country": "PE",
+                    "language": "EN",
+                    "modulo": "test",
+                    "msgid": "test-123",
+                    "operation": "test",
+                    "system": "TEST",
+                    "timestamp": "2026-02-10T14:00:00-05:00"
+                }
+            }
+        },
+        "Body": {
+            "requestIdentificarUsuario": {
+                "numLinea": "51987654321",
+                "canal": "3"
+            }
+        }
+    }
+}

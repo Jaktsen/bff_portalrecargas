@@ -1,0 +1,23 @@
+{
+    "MessageRequest": {
+        "Header": {
+            "HeaderRequest": {
+                "consumer": {
+                    "country": "PE",
+                    "language": "EN",
+                    "modulo": "identificausuario",
+                    "msgid": "test-123",
+                    "operation": "obtenerTipoCliente",
+                    "system": "APPMICLARO",
+                    "timestamp": "2026-02-10T13:00:00-05:00"
+                }
+            }
+        },
+        "Body": {
+            "requestIdentificarUsuario": {
+                "numLinea": "51987654321",
+                "canal": "3"
+            }
+        }
+    }
+}

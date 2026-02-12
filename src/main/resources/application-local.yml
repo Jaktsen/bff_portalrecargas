@@ -1,0 +1,28 @@
+# Perfil para desarrollo local
+spring:
+  application:
+    name: bff-portal-recargas-local
+
+claro:
+  backend:
+    base-url: http://localhost:8081
+    credentials:
+      # Credenciales de desarrollo (test:test en Base64)
+      authorization: "Basic dGVzdDp0ZXN0"
+      authorization-portal: "Bearer dev-token"
+      authorization-portal-recarga: "Bearer dev-recarga-token"
+
+logging:
+  level:
+    com.claro.portalrecargas: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.http: DEBUG
+    org.springframework.web.client: TRACE
+    org.springframework.web.client: DEBUG
+    org.springframework.web.servlet: DEBUG
+
+# Habilitar pretty print en desarrollo
+spring:
+  jackson:
+    serialization:
+      indent-output: true

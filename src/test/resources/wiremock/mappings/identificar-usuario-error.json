@@ -1,0 +1,38 @@
+{
+    "request": {
+        "method": "POST",
+        "url": "/services/IdentificarUsuario/v1",
+        "bodyPatterns": [
+            {
+                "matchesJsonPath": "$.MessageRequest.Body.requestIdentificarUsuario[?(@.numLinea == '51900000000')]"
+            }
+        ]
+    },
+    "response": {
+        "status": 500,
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "jsonBody": {
+            "MessageResponse": {
+                "Header": {
+                    "HeaderResponse": {
+                        "consumer": {
+                            "country": "PE",
+                            "language": "EN",
+                            "modulo": "identificausuario",
+                            "msgid": "mock-error",
+                            "operation": "obtenerTipoCliente",
+                            "system": "APPMICLARO",
+                            "timestamp": "2026-02-10T10:30:00-05:00"
+                        },
+                        "status": {
+                            "code": "-1",
+                            "message": "Error interno del servicio"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
